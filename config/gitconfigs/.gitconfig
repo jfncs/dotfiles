@@ -1,61 +1,43 @@
+# Shared config. Machine- and identity-specific bits live in ~/.gitconfig-local.
 [include]
-    path = ~/.gitconfig-local
-
-
-[apply]
-  ignorewhitespace = change
-  whitespace = nowarn
+	path = ~/.gitconfig-local
 
 [core]
+	editor = nvim
+	pager = diff-so-fancy | less --tabs=4 -RF
 	autocrlf = input
-    pager = diff-so-fancy | less --tabs=4 -RF
-    editor = nvim
 	excludesFile = ~/.dotfiles/config/gitconfigs/.gitignore
-    # Speed up `git status` — caches untracked file info per-directory.
-    # Note: core.fsmonitor does NOT work on NFS (our home dir is NFS-mounted),
-    #       so only untrackedcache is enabled.
-    untrackedcache = true
+	# untrackedcache only: fsmonitor is broken on NFS-mounted home dirs.
+	untrackedcache = true
+
+[apply]
+	ignorewhitespace = change
+	whitespace = nowarn
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
-    required = true
+	required = true
 
 [alias]
-    br = branch
-    ci = commit
-    undo = reset --soft HEAD^
-    up = pull --rebase
-    co = "!f() { git checkout \"$@\" && git submodule update --init --recursive; }; f"
-    lg = log --oneline --graph --decorate --all
-    supdate = !git submodule update --remote --merge
-    resign = "!f() { git rebase --exec 'git commit --amend --no-edit -n -S' -i \"$1\"; }; f"
-    squash = "!f() { \
-        base=$(git merge-base HEAD \"${1:-origin/main}\"); \
-        if [ \"$base\" = \"$(git rev-parse HEAD)\" ]; then \
-            echo 'nothing to squash'; return 1; \
-        fi; \
-        git reset --soft \"$base\" && git commit; \
-    }; f"
-    pushf = push --force-with-lease
-    gone = "!git fetch --prune && git branch -vv | awk '/: gone]/{print $1}' | xargs -r git branch -d"
-	fresh = "!f() { [ -z \"$1\" ] && echo \"usage: git fresh <branch>\" && return 1; if [ -z \"$(git status --porcelain)\" ]; then echo \"Working tree clean, nothing to stash.\"; else git stash -q; echo \"Stashed changes.\"; fi; git fetch origin && git reset --hard origin/$1; echo \"\"; echo \"Stash list:\"; git stash list; echo \"\"; echo \"Run: git stash pop              (pop most recent)\"; echo \"Run: git stash pop stash@{n}   (pop specific)\"; }; f"
+	br = branch
+	ci = commit
+	co = "!f() { git checkout \"$@\" && git submodule update --init --recursive; }; f"
+	lg = log --oneline --graph --decorate --all
+	up = pull --rebase
+	undo = reset --soft HEAD^
+	pushf = push --force-with-lease
+	gone = "!git fetch --prune && git branch -vv | awk '/: gone]/{print $1}' | xargs -r git branch -d"
+	supdate = !git submodule update --remote --merge
+	resign = "!f() { git rebase --exec 'git commit --amend --no-edit -n -S' -i \"$1\"; }; f"
 
 [interactive]
 	diffFilter = diff-so-fancy --patch
 
 [color]
-    ui = true
-    interactive = true
-    branch = true
-    status = true
-
-[color "diff-highlight"]
-	oldNormal = red bold
-	oldHighlight = red bold 52
-	newNormal = green bold
-	newHighlight = green bold 22
+	# auto: color only when writing to a terminal
+	ui = auto
 
 [color "diff"]
 	meta = 11
@@ -64,24 +46,35 @@
 	commit = yellow bold
 	old = red bold
 	new = green bold
-    whitespace = red reverse
+	whitespace = red reverse
+
+[color "diff-highlight"]
+	oldNormal = red bold
+	oldHighlight = red bold 52
+	newNormal = green bold
+	newHighlight = green bold 22
 
 [commit]
-    gpgsign = true
+	gpgsign = true
 
 [gpg]
-    format = ssh
+	format = ssh
 
 [init]
-    defaultBranch = main
+	defaultBranch = main
 
 [push]
+	# set upstream automatically when pushing a new branch
 	autoSetupRemote = true
 
-
 [pull]
+	# refuse pulls that would merge or rebase; fail loudly instead
 	ff = only
+
 [fetch]
+	# drop remote-tracking refs whose branches were deleted upstream
 	prune = true
+
 [worktree]
+	# `git worktree add <path> <branch>` tracks origin/<branch>
 	guessRemote = true
