@@ -10,7 +10,7 @@ start-at-login = true # false
 # so it won't be run twice on AeroSpace restart
 after-startup-command = [
     # 'exec-and-forget sketchybar --reload',
-    # 'exec-and-forget borders active_color=0xff7aa2f7 inactive_color=0x00000000 width=2.5',
+    'exec-and-forget borders active_color=0xff000000 width=4.0',
 ]
 
 # Notify Sketchybar about workspace change
@@ -45,7 +45,7 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8"]
 
 # A callback that runs every time binding mode changes
 on-mode-changed = []
@@ -57,10 +57,10 @@ preset = 'qwerty'
 
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 [gaps]
-inner.horizontal = [{ monitor.main = 5 }, 5]
-inner.vertical = [{ monitor.main = 5 }, 5]
-outer.bottom = [{ monitor."Built-in Retina Display" = 0 }, 1]
-outer.top = [{ monitor.main = 10 }, 6]                        # when menu bar hidden
+inner.horizontal = [{ monitor.main = 10 }, 10]
+inner.vertical = [{ monitor.main = 10 }, 10]
+outer.bottom = [{ monitor.main = 16 }, 10]
+outer.top = [{ monitor.main = 16 }, 10]                     # when menu bar hidden
 outer.left = [{ monitor.main = 4 }, 2]
 outer.right = [{ monitor.main = 4 }, 2]
 
@@ -72,6 +72,7 @@ outer.right = [{ monitor.main = 4 }, 2]
 5 = 'main'
 6 = 'main'
 7 = 'main'
+8 = 'main'
 # Workspaces 5-9 on secondary monitor
 # 5 = 'secondary'
 # 6 = 'secondary'
@@ -89,7 +90,7 @@ alt-comma = 'layout accordion horizontal vertical'
 alt-h = 'focus left'
 alt-j = 'focus down'
 alt-k = 'focus up'
-alt-l = 'focus right'
+alt-semicolon = 'focus right'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move
 alt-ctrl-h = 'move left'
@@ -135,6 +136,7 @@ alt-r = 'mode resize'
 alt-space = 'exec-and-forget sketchybar --bar hidden=toggle'
 alt-shift-s = 'layout v_accordion'
 alt-o = 'workspace --auto-back-and-forth 7'
+alt-l = 'workspace --auto-back-and-forth 8'
 
 [mode.resize.binding]
 h = 'resize width -50'
@@ -190,6 +192,10 @@ run = ['layout floating']
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
 run = ['move-node-to-workspace 7']
+
+[[on-window-detected]]
+if.app-id = 'com.linear'
+run = ['move-node-to-workspace 8']
 
 # [[on-window-detected]]
 # if.app-id = 'com.microsoft.Outlook'

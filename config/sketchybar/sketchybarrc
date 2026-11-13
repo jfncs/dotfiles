@@ -13,7 +13,7 @@ YELLOW=0xffe0af68
 CYAN=0xff7dcfff
 SUBTLE=0xff565f89         # muted text
 
-sketchybar --bar position=top height=34 blur_radius=0 color=$BAR_BG topmost=window
+sketchybar --bar position=top height=34 blur_radius=0 color=$BAR_BG topmost=window hidden=on
 
 default=(
   padding_left=4
@@ -36,13 +36,14 @@ sketchybar --default "${default[@]}"
 ##### AeroSpace Workspace Indicators #####
 sketchybar --add event aerospace_workspace_change
 
-WORKSPACES=("1" "2" "3" "4" "5" "6")
+WORKSPACES=("1" "2" "3" "4" "5" "6" "7" "8")
+ICONS=([7]="O" [8]="L")
 for sid in "${WORKSPACES[@]}"
 do
   sketchybar --add item space."$sid" left \
              --subscribe space."$sid" aerospace_workspace_change \
              --set space."$sid" \
-             icon="$sid" \
+             icon="${ICONS[$sid]:-$sid}" \
              icon.color=$SUBTLE \
              icon.padding_left=8 \
              icon.padding_right=8 \
