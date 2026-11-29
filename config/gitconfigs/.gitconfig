@@ -77,4 +77,8 @@
 
 [worktree]
 	# `git worktree add <path> <branch>` tracks origin/<branch>
-	guessRemote = true
+    guessRemote = true
+
+[rerere]
+    # Remember conflict resolutions and reuse them when the same conflicts recur.
+	enabled = true

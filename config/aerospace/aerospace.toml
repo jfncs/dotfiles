@@ -59,10 +59,10 @@ preset = 'qwerty'
 [gaps]
 inner.horizontal = [{ monitor.main = 10 }, 10]
 inner.vertical = [{ monitor.main = 10 }, 10]
-outer.bottom = [{ monitor.main = 16 }, 10]
-outer.top = [{ monitor.main = 16 }, 10]                     # when menu bar hidden
-outer.left = [{ monitor.main = 4 }, 2]
-outer.right = [{ monitor.main = 4 }, 2]
+outer.bottom = [{ monitor.main = 9 }, 10]
+outer.top = [{ monitor.main = 9 }, 10]         # when menu bar hidden
+outer.left = [{ monitor.main = 8 }, 2]
+outer.right = [{ monitor.main = 8 }, 2]
 
 [workspace-to-monitor-force-assignment]
 1 = ['secondary', 'main']
