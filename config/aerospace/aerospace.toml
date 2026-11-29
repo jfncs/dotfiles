@@ -117,6 +117,9 @@ alt-7 = 'workspace 7'
 alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
 
+alt-q = 'workspace --auto-back-and-forth 7'
+alt-e = 'workspace --auto-back-and-forth 8'
+
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-ctrl-1 = 'move-node-to-workspace 1'
 alt-ctrl-2 = 'move-node-to-workspace 2'
@@ -135,8 +138,6 @@ alt-s = 'workspace --auto-back-and-forth 6'
 alt-r = 'mode resize'
 alt-space = 'exec-and-forget sketchybar --bar hidden=toggle'
 alt-shift-s = 'layout v_accordion'
-alt-o = 'workspace --auto-back-and-forth 7'
-alt-l = 'workspace --auto-back-and-forth 8'
 
 [mode.resize.binding]
 h = 'resize width -50'
@@ -203,6 +204,10 @@ run = ['move-node-to-workspace 8']
 
 [[on-window-detected]]
 if.app-id = 'us.zoom.xos'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'pl.falami.studio.QuickMD'
 run = ['layout floating']
 
 [[on-window-detected]]

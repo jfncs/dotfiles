@@ -56,6 +56,9 @@ if OS.mac?
 
   cask "font-hack-nerd-font"
   cask "font-symbols-only-nerd-font"
+
+  tap "b451c/quickmd"
+  cask "quickmd"
 end
 
 # Yazi dependencies
