@@ -13,7 +13,7 @@ YELLOW=0xffe0af68
 CYAN=0xff7dcfff
 SUBTLE=0xff565f89         # muted text
 
-sketchybar --bar position=top height=34 blur_radius=0 color=$BAR_BG topmost=window hidden=on
+sketchybar --bar position=top height=34 blur_radius=0 color=$BAR_BG topmost=window hidden=off
 
 default=(
   padding_left=4
@@ -64,6 +64,21 @@ sketchybar --add item front_app left \
            --subscribe front_app front_app_switched
 
 ##### Right Items #####
+# Calendar item: only on machines with the compiled EventKit binary (work)
+if [ -x "$PLUGIN_DIR/calendar_events" ]; then
+  sketchybar --add item calendar right \
+             --set calendar update_freq=60 \
+                           icon=󰃭 \
+                           icon.color=$YELLOW \
+                           label.color=$LABEL_COLOR \
+                           background.color=$ITEM_BG \
+                           popup.align=left \
+                           padding_left=8 \
+                           script="$PLUGIN_DIR/calendar.sh" \
+                           click_script="sketchybar --set calendar popup.drawing=toggle" \
+             --subscribe calendar system_woke
+fi
+
 sketchybar --add item music right \
            --set music update_freq=5 \
                          icon=󰎆 \
@@ -92,12 +107,6 @@ sketchybar --add item music right \
                         label.color=$LABEL_COLOR \
                         script="$PLUGIN_DIR/volume.sh" \
                         click_script="$PLUGIN_DIR/volume_click.sh" \
-           --subscribe volume volume_change \
-           --add item battery right \
-           --set battery update_freq=120 \
-                         icon.color=$ACCENT \
-                         label.color=$LABEL_COLOR \
-                         script="$PLUGIN_DIR/battery.sh" \
-           --subscribe battery system_woke power_source_change
+           --subscribe volume volume_change
 
 sketchybar --update

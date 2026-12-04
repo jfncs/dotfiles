@@ -60,7 +60,7 @@ preset = 'qwerty'
 inner.horizontal = [{ monitor.main = 10 }, 10]
 inner.vertical = [{ monitor.main = 10 }, 10]
 outer.bottom = [{ monitor.main = 9 }, 10]
-outer.top = [{ monitor.main = 9 }, 10]         # when menu bar hidden
+outer.top = [{ monitor.main = 32 }, 32]         # slight overlap w/ sketchybar
 outer.left = [{ monitor.main = 8 }, 2]
 outer.right = [{ monitor.main = 8 }, 2]
 
@@ -132,7 +132,7 @@ alt-ctrl-8 = 'move-node-to-workspace 8'
 alt-ctrl-9 = 'move-node-to-workspace 9'
 
 # Move window to Obsidian workspace, without following
-alt-ctrl-o = 'move-node-to-workspace 7'
+alt-ctrl-q = 'move-node-to-workspace 7'
 
 # Move window to Linear workspace (side-by-side with it), without following
 alt-ctrl-e = 'move-node-to-workspace 8'
