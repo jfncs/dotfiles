@@ -60,9 +60,12 @@ _gat_apply_theme() {
     return 1
   }
 
-  # Keep Ghostty's configured background so opacity and blur remain active.
-  # The remote theme still supplies the foreground, cursor, and palette.
-  osc_seq=$(_gat_parse_theme "$theme_file" 1)
+  if [[ -n "$TMUX" ]]; then
+    # Do not set the background inside tmux; this preserves Ghostty opacity.
+    osc_seq=$(_gat_parse_theme "$theme_file" 1)
+  else
+    osc_seq=$(_gat_parse_theme "$theme_file" 0)
+  fi
 
   # _gat_parse_theme returns printf-style escapes (for example \e]10;...).
   # Interpret them here so the terminal receives OSC sequences, not literals.
