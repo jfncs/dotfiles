@@ -1,4 +1,4 @@
-_GAT_VERSION="1.0.0"
+_GAT_VERSION="2.0.0"
 _GAT_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/theme.yml"
 
 # ── Reset to Ghostty config defaults ─────────────────────────
@@ -16,6 +16,8 @@ _gat_find_theme() {
   local search_dirs=(
     "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes"
     "/Applications/Ghostty.app/Contents/Resources/ghostty/themes"
+    "/usr/local/share/ghostty/themes"
+    "/usr/share/ghostty/themes"
   )
   if [[ -n "$XDG_DATA_DIRS" ]]; then
     local dir
@@ -49,55 +51,63 @@ _gat_parse_theme() {
   ' "$theme_file"
 }
 
-# ── Parse config and create wrapper functions ────────────────
+# ── Apply a theme ────────────────────────────────────────────
+_gat_apply_theme() {
+  local theme_name="$1" theme_file osc_seq
+
+  theme_file=$(_gat_find_theme "$theme_name") || {
+    printf 'ghostty-themes: theme "%s" not found\n' "$theme_name" >&2
+    return 1
+  }
+
+  if [[ -n "$TMUX" ]]; then
+    # Do not set the background inside tmux; this preserves Ghostty opacity.
+    osc_seq=$(_gat_parse_theme "$theme_file" 1)
+  else
+    osc_seq=$(_gat_parse_theme "$theme_file" 0)
+  fi
+
+  # _gat_parse_theme returns printf-style escapes (for example \e]10;...).
+  # Interpret them here so the terminal receives OSC sequences, not literals.
+  printf '%b' "$osc_seq"
+}
+
+# Rex remote sessions do not necessarily set SSH_CONNECTION. The shared
+# dotfiles are used on Linux Rex hosts, while the local machine is macOS.
+# GAT_REMOTE=1/0 overrides this when a host does not follow that convention.
+_gat_is_remote() {
+  if [[ -n "${GAT_REMOTE+x}" ]]; then
+    [[ "$GAT_REMOTE" == 1 ]]
+  else
+    [[ -n "$SSH_CONNECTION" || "$OSTYPE" == linux* ]]
+  fi
+}
+
+_gat_apply_current_theme() {
+  if _gat_is_remote; then
+    _gat_apply_theme "$_GAT_REMOTE_THEME"
+  fi
+}
+
+# ── Parse config and wrap ssh ────────────────────────────────
 _gat_init() {
   if [[ ! -f "$_GAT_CONFIG" ]]; then
     return 0
   fi
 
-  local pairs
-  pairs=$(awk '
-    /^  [a-zA-Z0-9_-]+:/ {
-      tool = $1; gsub(/:/, "", tool)
-    }
-    /^    theme:/ {
-      t = $0
-      sub(/^    theme: *"?'\''?/, "", t)
-      sub(/"?'\''? *$/, "", t)
-      print tool "\t" t
-    }
-  ' "$_GAT_CONFIG")
+  _GAT_REMOTE_THEME=$(awk -F'"' '/^remote_theme:/ { print $2 }' "$_GAT_CONFIG")
 
-  local tool theme_name theme_file osc_seq _invoke
-  while IFS=$'\t' read -r tool theme_name; do
-    [[ -z "$tool" ]] && continue
+  [[ -n "$_GAT_REMOTE_THEME" ]] || return 0
 
-    theme_file=$(_gat_find_theme "$theme_name")
-    if [[ $? -ne 0 ]]; then
-      printf 'ghostty-ai-themes: theme "%s" not found for "%s", skipping\n' \
-        "$theme_name" "$tool" >&2
-      continue
-    fi
+  # Apply the theme for this shell. This is what makes Rex remote shells work.
+  _gat_apply_current_theme
 
-    if [[ -n "$TMUX" ]]; then
-      # Theme fg/cursor/palette only. Any explicit bg -- OSC 11 or a tmux
-      # pane-style -- makes cells opaque and punches a solid rectangle through
-      # Ghostty's background-opacity/blur. Leaving cells on the default bg keeps
-      # the pane translucent.
-      osc_seq=$(_gat_parse_theme "$theme_file" 1)
-    else
-      osc_seq=$(_gat_parse_theme "$theme_file" 0)
-    fi
-
-    if (( $+functions[$tool] )); then
-      functions[_gat_orig_${tool}]="$functions[$tool]"
-      _invoke="_gat_orig_${tool}"
-    else
-      _invoke="command ${tool}"
-    fi
-
-    functions[$tool]="printf '${osc_seq}'; { ${_invoke} \"\$@\" } always { _gat_reset }"
-  done <<< "$pairs"
+  # Ghostty may install its ssh wrapper after .zshrc. Wrap it only to restore
+  # Ghostty's configured local theme after a direct SSH session exits.
+  if (( $+functions[ssh] )); then
+    functions[_gat_orig_ssh]="$functions[ssh]"
+    functions[ssh]='{ _gat_orig_ssh "$@" } always { _gat_reset }'
+  fi
 }
 
 # ── Auto-initialize, deferred to first prompt ────────────────
