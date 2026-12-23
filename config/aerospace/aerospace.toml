@@ -117,8 +117,8 @@ alt-7 = 'workspace 7'
 alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
 
-alt-q = 'workspace --auto-back-and-forth 7'
-alt-e = 'workspace --auto-back-and-forth 8'
+alt-a = 'workspace --auto-back-and-forth 7'
+alt-d = 'workspace --auto-back-and-forth 8'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-ctrl-1 = 'move-node-to-workspace 1'
@@ -132,10 +132,10 @@ alt-ctrl-8 = 'move-node-to-workspace 8'
 alt-ctrl-9 = 'move-node-to-workspace 9'
 
 # Move window to Obsidian workspace, without following
-alt-ctrl-q = 'move-node-to-workspace 7'
+alt-ctrl-a = 'move-node-to-workspace 7'
 
 # Move window to Linear workspace (side-by-side with it), without following
-alt-ctrl-e = 'move-node-to-workspace 8'
+alt-ctrl-d = 'move-node-to-workspace 8'
 
 # Utilities
 alt-tab = 'workspace-back-and-forth'
