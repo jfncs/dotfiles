@@ -4,7 +4,7 @@
 ####  Key Bindings — Quick Reference
 #### ─────────────────────────────────────────────────────────────
 ####  ── App / window ──
-####    cmd + `              toggle Ghostty visibility (global)
+####    cmd + `              reserved by AeroSpace
 ####    ctrl + d             new split (right)  — native Ghostty
 ####    ctrl + z             unbind (passes through to shell/tmux)
 ####
@@ -112,7 +112,7 @@ keybind = cmd+minus=decrease_font_size:1
 # \x25 = %  → split left/right     \x22 = "  → split top/bottom
 keybind = cmd+d=text:\x60\x25
 keybind = cmd+shift+d=text:\x60\x22
-keybind = global:cmd+backquote=toggle_visibility
+# keybind = global:cmd+backquote=toggle_visibility
 keybind = cmd+`=text:\x1b]5255;tmux-remote-prefix\x07
 # keybind = shift+enter=text:\x1b\r # commented for below
 # keybind = ctrl+z=close_surface          # JF: what's this

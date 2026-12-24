@@ -82,6 +82,9 @@ outer.right = [{ monitor.main = 8 }, 2]
 
 
 [mode.main.binding]
+cmd-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
+cmd-shift-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
+
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
 alt-slash = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'
@@ -146,6 +149,9 @@ alt-space = 'exec-and-forget sketchybar --bar hidden=toggle'
 alt-shift-s = 'layout v_accordion'
 
 [mode.resize.binding]
+cmd-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
+cmd-shift-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
+
 h = 'resize width -50'
 j = 'resize height +50'
 k = 'resize height -50'
@@ -162,6 +168,9 @@ alt-ctrl-semicolon = 'mode service'
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
+cmd-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
+cmd-shift-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
+
 esc = ['reload-config', 'mode main']
 r = ['flatten-workspace-tree', 'mode main'] # reset layout
 f = [
