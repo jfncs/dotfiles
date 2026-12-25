@@ -82,7 +82,6 @@ outer.right = [{ monitor.main = 8 }, 2]
 
 
 [mode.main.binding]
-cmd-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
 cmd-shift-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
@@ -94,6 +93,10 @@ alt-h = 'focus left'
 alt-j = 'focus down'
 alt-k = 'focus up'
 alt-semicolon = 'focus right'
+alt-shift-left = 'focus left'
+alt-shift-down = 'focus down'
+alt-shift-up = 'focus up'
+alt-shift-right = 'focus right'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move
 alt-ctrl-h = 'move left'
@@ -149,7 +152,6 @@ alt-space = 'exec-and-forget sketchybar --bar hidden=toggle'
 alt-shift-s = 'layout v_accordion'
 
 [mode.resize.binding]
-cmd-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
 cmd-shift-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
 
 h = 'resize width -50'
@@ -168,7 +170,6 @@ alt-ctrl-semicolon = 'mode service'
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
-cmd-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
 cmd-shift-backtick = 'exec-and-forget /bin/sh ~/.config/aerospace/toggle-chat.sh'
 
 esc = ['reload-config', 'mode main']
@@ -183,6 +184,11 @@ alt-ctrl-left = ['join-with left', 'mode main']
 alt-ctrl-down = ['join-with down', 'mode main']
 alt-ctrl-up = ['join-with up', 'mode main']
 alt-ctrl-right = ['join-with right', 'mode main']
+
+# AeroSpace can mistake Rex terminal windows for dialogs.
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'layout tiling'
 
 # Floating windows for system apps
 [[on-window-detected]]
